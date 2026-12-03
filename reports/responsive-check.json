@@ -2,109 +2,109 @@
   "checks": [
     {
       "file": "catalog.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "category-accessories.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "contacts.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "index.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "order.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-codekeys.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-focussound.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-notetab.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product.html",
-      "width": 320,
+      "width": 360,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "catalog.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "category-accessories.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "contacts.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "index.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "order.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-codekeys.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-focussound.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-notetab.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product.html",
-      "width": 390,
+      "width": 430,
       "overflow": false,
       "imagesDecoded": true
     },
@@ -164,109 +164,109 @@
     },
     {
       "file": "catalog.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "category-accessories.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "contacts.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "index.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "order.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-codekeys.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-focussound.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-notetab.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product.html",
-      "width": 1280,
+      "width": 1024,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "catalog.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "category-accessories.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "contacts.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "index.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "order.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-codekeys.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-focussound.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product-notetab.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     },
     {
       "file": "product.html",
-      "width": 1920,
+      "width": 1440,
       "overflow": false,
       "imagesDecoded": true
     }

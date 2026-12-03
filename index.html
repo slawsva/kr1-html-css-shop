@@ -6,6 +6,7 @@
   <meta name="description" content="Главная страница учебного интернет-магазина с популярными товарами и преимуществами.">
   <title>Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -42,7 +43,7 @@
         </div>
       </div>
       <div class="hero__media" aria-hidden="true">
-        <img src="images/hero-device.svg" alt="" width="640" height="480">
+        <picture><source media="(min-width: 768px)" srcset="images/hero-device-640.png"><img src="images/hero-device-320.png" alt="" width="640" height="480"></picture>
       </div>
     </section>
 
@@ -73,7 +74,7 @@
       <div class="products-grid products-grid--preview">
         <article class="product-card product-card--hit">
           <span class="product-card__badge">Хит</span>
-          <img class="product-card__image" src="images/product-laptop.svg" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="640" height="480">
+          <img class="product-card__image" src="images/product-laptop-640.png" srcset="images/product-laptop-320.png 320w, images/product-laptop-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="640" height="480">
           <h3 class="product-card__title">StudyBook 14</h3>
           <p class="product-card__description">Лёгкий ноутбук для учёбы, презентаций и веб-разработки.</p>
           <p class="product-card__price">59 990 руб.</p>
@@ -85,7 +86,7 @@
 
         <article class="product-card product-card--new">
           <span class="product-card__badge product-card__badge--new">Новинка</span>
-          <img class="product-card__image" src="images/product-tablet.svg" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="640" height="480">
+          <img class="product-card__image" src="images/product-tablet-640.png" srcset="images/product-tablet-320.png 320w, images/product-tablet-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="640" height="480">
           <h3 class="product-card__title">NoteTab 11</h3>
           <p class="product-card__description">Планшет для конспектов, просмотра лекций и работы с файлами.</p>
           <p class="product-card__price">34 990 руб.</p>
@@ -97,7 +98,7 @@
 
         <article class="product-card product-card--discount">
           <span class="product-card__badge product-card__badge--discount">Скидка</span>
-          <img class="product-card__image" src="images/product-headphones.svg" alt="Наушники FocusSound" title="Наушники FocusSound" width="640" height="480">
+          <img class="product-card__image" src="images/product-headphones-640.png" srcset="images/product-headphones-320.png 320w, images/product-headphones-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Наушники FocusSound" title="Наушники FocusSound" width="640" height="480">
           <h3 class="product-card__title">FocusSound</h3>
           <p class="product-card__description">Беспроводные наушники с шумоподавлением для занятий.</p>
           <p class="product-card__price">8 990 руб.</p>
@@ -202,12 +203,12 @@
           </select>
         </div>
 
-        <div class="order-form__field">
+        <div class="order-form__field order-form__field--wide">
           <label class="order-form__label" for="order-comment">Комментарий</label>
           <textarea class="order-form__input" id="order-comment" name="order-comment" rows="4"></textarea>
         </div>
 
-        <div class="order-form__field">
+        <div class="order-form__field order-form__field--wide">
           <label class="order-form__checkbox" for="agreement">
             <input class="order-form__checkbox-control" type="checkbox" id="agreement" name="agreement" required>
             Согласен на обработку данных
