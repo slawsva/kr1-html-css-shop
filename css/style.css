@@ -683,3 +683,25 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ПР 13–14: изображения, формы, таблицы и клавиатурный доступ. */
+img { height: auto; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px; background: white; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+:where(input, select, textarea) { min-width: 0; max-width: 100%; }
+:where(p, h1, h2, h3, a) { overflow-wrap: anywhere; }
+.success-message { color: #155c27; }
+.product-card__badge--new { background-color: #166c2a; }
+@media (max-width: 860px) {
+  .site-header { position: static; }
+  .site-nav__list { justify-content: flex-start; gap: 4px; }
+  .site-nav__link { padding: 6px 8px; }
+  .hero { padding: 24px 16px; }
+  .hero__title, .page-intro__title { font-size: clamp(26px, 7vw, 36px); }
+  main { padding: 24px 16px; }
+  .product-detail, .form-section { padding: 16px; gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

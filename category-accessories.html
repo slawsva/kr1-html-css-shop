@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html" title="Перейти на главную страницу">ShopProject</a>
@@ -25,7 +26,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
@@ -42,7 +43,7 @@
       <div class="products-grid products-grid--category">
         <article class="product-card product-card--discount">
           <span class="product-card__badge product-card__badge--discount">Скидка</span>
-          <img class="product-card__image" src="images/product-headphones.svg" alt="Наушники FocusSound" title="Наушники FocusSound">
+          <img class="product-card__image" src="images/product-headphones.svg" alt="Наушники FocusSound" title="Наушники FocusSound" width="640" height="480">
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">FocusSound</h3>
           <p class="product-card__description">Наушники с шумоподавлением для занятий дома и в дороге.</p>
@@ -54,7 +55,7 @@
         </article>
 
         <article class="product-card">
-          <img class="product-card__image" src="images/product-keyboard.svg" alt="Клавиатура CodeKeys" title="Клавиатура CodeKeys">
+          <img class="product-card__image" src="images/product-keyboard.svg" alt="Клавиатура CodeKeys" title="Клавиатура CodeKeys" width="640" height="480">
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">CodeKeys</h3>
           <p class="product-card__description">Механическая клавиатура для программирования и набора текста.</p>
@@ -81,6 +82,7 @@
   </footer>
 
   <a class="back-to-top" href="#top" aria-label="Вернуться наверх" title="Вернуться к началу страницы">↑</a>
-  <script src="js/main.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

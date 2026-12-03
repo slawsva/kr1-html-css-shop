@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html" title="Перейти на главную страницу">ShopProject</a>
@@ -25,7 +26,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html" title="Перейти на главную страницу">Главная</a>
       <span class="breadcrumbs__current" aria-current="page">Каталог</span>
@@ -70,7 +71,7 @@
         <div class="products-grid">
         <article class="product-card product-card--hit">
           <span class="product-card__badge">Хит</span>
-          <img class="product-card__image" src="images/product-laptop.svg" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14">
+          <img class="product-card__image" src="images/product-laptop.svg" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="640" height="480">
           <p class="product-card__category">Ноутбуки</p>
           <h3 class="product-card__title">StudyBook 14</h3>
           <p class="product-card__description">Компактный ноутбук с быстрым SSD и экраном 14 дюймов.</p>
@@ -83,7 +84,7 @@
 
         <article class="product-card product-card--new">
           <span class="product-card__badge product-card__badge--new">Новинка</span>
-          <img class="product-card__image" src="images/product-tablet.svg" alt="Планшет NoteTab 11" title="Планшет NoteTab 11">
+          <img class="product-card__image" src="images/product-tablet.svg" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="640" height="480">
           <p class="product-card__category">Планшеты</p>
           <h3 class="product-card__title">NoteTab 11</h3>
           <p class="product-card__description">Планшет для заметок, просмотра лекций и учебных материалов.</p>
@@ -96,7 +97,7 @@
 
         <article class="product-card product-card--discount">
           <span class="product-card__badge product-card__badge--discount">Скидка</span>
-          <img class="product-card__image" src="images/product-headphones.svg" alt="Наушники FocusSound" title="Наушники FocusSound">
+          <img class="product-card__image" src="images/product-headphones.svg" alt="Наушники FocusSound" title="Наушники FocusSound" width="640" height="480">
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">FocusSound</h3>
           <p class="product-card__description">Наушники с шумоподавлением для занятий дома и в дороге.</p>
@@ -108,7 +109,7 @@
         </article>
 
         <article class="product-card">
-          <img class="product-card__image" src="images/product-keyboard.svg" alt="Клавиатура CodeKeys" title="Клавиатура CodeKeys">
+          <img class="product-card__image" src="images/product-keyboard.svg" alt="Клавиатура CodeKeys" title="Клавиатура CodeKeys" width="640" height="480">
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">CodeKeys</h3>
           <p class="product-card__description">Механическая клавиатура для программирования и набора текста.</p>
@@ -156,6 +157,7 @@
   </footer>
 
   <a class="back-to-top" href="#top" aria-label="Вернуться наверх" title="Вернуться к началу страницы">↑</a>
-  <script src="js/main.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,283 @@
+{
+  "checks": [
+    {
+      "file": "catalog.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "category-accessories.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "contacts.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "index.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "order.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-codekeys.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-focussound.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-notetab.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product.html",
+      "width": 320,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "catalog.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "category-accessories.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "contacts.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "order.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-codekeys.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-focussound.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-notetab.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product.html",
+      "width": 390,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "catalog.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "category-accessories.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "contacts.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "index.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "order.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-codekeys.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-focussound.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-notetab.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product.html",
+      "width": 768,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "catalog.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "category-accessories.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "contacts.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "index.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "order.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-codekeys.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-focussound.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-notetab.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product.html",
+      "width": 1280,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "catalog.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "category-accessories.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "contacts.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "index.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "order.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-codekeys.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-focussound.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product-notetab.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    },
+    {
+      "file": "product.html",
+      "width": 1920,
+      "overflow": false,
+      "imagesDecoded": true
+    }
+  ],
+  "functions": {
+    "discount": 900,
+    "available": "В наличии",
+    "low": "Осталось мало",
+    "unavailable": "Нет в наличии",
+    "description": "Ноутбуки: StudyBook 14. Осталось мало.",
+    "formatted": "1 000 ₽"
+  },
+  "errors": []
+}

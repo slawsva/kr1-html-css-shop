@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html" title="Перейти на главную страницу">ShopProject</a>
@@ -25,7 +26,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="hero__content">
         <p class="hero__eyebrow">Каталог техники для учебного проекта</p>
@@ -41,7 +42,7 @@
         </div>
       </div>
       <div class="hero__media" aria-hidden="true">
-        <img src="images/hero-device.svg" alt="">
+        <img src="images/hero-device.svg" alt="" width="640" height="480">
       </div>
     </section>
 
@@ -72,7 +73,7 @@
       <div class="products-grid products-grid--preview">
         <article class="product-card product-card--hit">
           <span class="product-card__badge">Хит</span>
-          <img class="product-card__image" src="images/product-laptop.svg" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14">
+          <img class="product-card__image" src="images/product-laptop.svg" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="640" height="480">
           <h3 class="product-card__title">StudyBook 14</h3>
           <p class="product-card__description">Лёгкий ноутбук для учёбы, презентаций и веб-разработки.</p>
           <p class="product-card__price">59 990 руб.</p>
@@ -84,7 +85,7 @@
 
         <article class="product-card product-card--new">
           <span class="product-card__badge product-card__badge--new">Новинка</span>
-          <img class="product-card__image" src="images/product-tablet.svg" alt="Планшет NoteTab 11" title="Планшет NoteTab 11">
+          <img class="product-card__image" src="images/product-tablet.svg" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="640" height="480">
           <h3 class="product-card__title">NoteTab 11</h3>
           <p class="product-card__description">Планшет для конспектов, просмотра лекций и работы с файлами.</p>
           <p class="product-card__price">34 990 руб.</p>
@@ -96,7 +97,7 @@
 
         <article class="product-card product-card--discount">
           <span class="product-card__badge product-card__badge--discount">Скидка</span>
-          <img class="product-card__image" src="images/product-headphones.svg" alt="Наушники FocusSound" title="Наушники FocusSound">
+          <img class="product-card__image" src="images/product-headphones.svg" alt="Наушники FocusSound" title="Наушники FocusSound" width="640" height="480">
           <h3 class="product-card__title">FocusSound</h3>
           <p class="product-card__description">Беспроводные наушники с шумоподавлением для занятий.</p>
           <p class="product-card__price">8 990 руб.</p>
@@ -229,6 +230,7 @@
   </footer>
 
   <a class="back-to-top" href="#top" aria-label="Вернуться наверх" title="Вернуться к началу страницы">↑</a>
-  <script src="js/main.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
