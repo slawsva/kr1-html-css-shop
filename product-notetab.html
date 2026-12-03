@@ -22,6 +22,7 @@
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages" title="Перейти к преимуществам магазина">Преимущества</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular" title="Перейти к популярным товарам">Популярные товары</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts" title="Перейти к разделу обратной связи">Обратная связь</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
         </ul>
       </nav>
     </div>
@@ -55,6 +56,7 @@
           <a class="button" href="order.html?product=notetab" title="Оформить заявку на NoteTab 11">Оформить заявку</a>
           <a class="button button--secondary" href="catalog.html" title="Открыть каталог товаров">Вернуться в каталог</a>
         </div>
+      <button class="button" type="button" data-add-cart="notetab">Добавить в корзину</button>
       </div>
     </section>
 
@@ -95,6 +97,8 @@
 
   <a class="back-to-top" href="#top" aria-label="Вернуться наверх" title="Вернуться к началу страницы">↑</a>
   <script src="js/data.js" defer></script>
+  <p id="shop-notice" class="shop-notice" role="status"></p>
   <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
 </body>
 </html>

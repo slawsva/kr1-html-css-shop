@@ -22,6 +22,7 @@
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages" title="Перейти к преимуществам магазина">Преимущества</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular" title="Перейти к популярным товарам">Популярные товары</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts" title="Перейти к разделу обратной связи">Обратная связь</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
         </ul>
       </nav>
     </div>
@@ -49,28 +50,22 @@
     <section class="catalog-layout" aria-label="Каталог товаров">
       <aside class="catalog-filters" aria-label="Фильтры каталога">
         <h2 class="catalog-filters__title">Фильтры</h2>
-        <form class="filters-form" action="#" method="get">
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Категория</legend>
-            <label class="filters-form__label" for="category-all"><input id="category-all" type="checkbox" name="category" value="all"> Все товары</label>
-            <label class="filters-form__label" for="category-popular"><input id="category-popular" type="checkbox" name="category" value="popular"> Популярные</label>
-            <label class="filters-form__label" for="category-new"><input id="category-new" type="checkbox" name="category" value="new"> Новинки</label>
-          </fieldset>
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Цена</legend>
-            <label class="filters-form__label" for="price-from">От</label>
-            <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
-            <label class="filters-form__label" for="price-to">До</label>
-            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-          </fieldset>
-          <button class="button" type="submit" title="Отправить параметры фильтров">Применить</button>
+        <form id="catalog-tools" class="catalog-tools">
+          <label>Поиск<input name="query" type="search" placeholder="Название или описание"></label>
+          <label>Категория<select name="category"><option value="">Все товары</option><option>Ноутбуки</option><option>Планшеты</option><option>Аксессуары</option></select></label>
+          <label>Цена от<input name="minimum" type="number" min="0"></label>
+          <label>Цена до<input name="maximum" type="number" min="0"></label>
+          <label>Сортировка<select name="sort"><option value="">По умолчанию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name">По названию</option></select></label>
+          <p id="filter-error" role="status" hidden>Цена «от» не должна превышать цену «до».</p>
+          <button type="reset" class="button button--secondary">Сбросить</button>
         </form>
       </aside>
 
       <section class="catalog-products">
         <h2 class="catalog-products__title">Список товаров</h2>
-        <div class="products-grid">
-        <article class="product-card product-card--hit">
+        <p id="catalog-count" role="status"></p><p id="catalog-empty" hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
+        <div class="products-grid" id="catalog-grid">
+        <article class="product-card product-card--hit" data-product-id="studybook">
           <span class="product-card__badge">Хит</span>
           <img class="product-card__image" src="images/product-laptop-640.png" srcset="images/product-laptop-320.png 320w, images/product-laptop-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="640" height="480">
           <p class="product-card__category">Ноутбуки</p>
@@ -79,11 +74,11 @@
           <p class="product-card__price">59 990 руб.</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product.html" title="Посмотреть характеристики StudyBook 14">Подробнее</a>
-            <a class="button product-card__button" href="order.html?product=studybook" title="Оформить заявку на StudyBook 14">Заказать</a>
+            <button class="button product-card__button" type="button" data-add-cart="studybook">В корзину</button>
           </div>
         </article>
 
-        <article class="product-card product-card--new">
+        <article class="product-card product-card--new" data-product-id="notetab">
           <span class="product-card__badge product-card__badge--new">Новинка</span>
           <img class="product-card__image" src="images/product-tablet-640.png" srcset="images/product-tablet-320.png 320w, images/product-tablet-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="640" height="480">
           <p class="product-card__category">Планшеты</p>
@@ -92,11 +87,11 @@
           <p class="product-card__price">34 990 руб.</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product-notetab.html" title="Посмотреть характеристики NoteTab 11">Подробнее</a>
-            <a class="button product-card__button" href="order.html?product=notetab" title="Оформить заявку на NoteTab 11">Заказать</a>
+            <button class="button product-card__button" type="button" data-add-cart="notetab">В корзину</button>
           </div>
         </article>
 
-        <article class="product-card product-card--discount">
+        <article class="product-card product-card--discount" data-product-id="focussound">
           <span class="product-card__badge product-card__badge--discount">Скидка</span>
           <img class="product-card__image" src="images/product-headphones-640.png" srcset="images/product-headphones-320.png 320w, images/product-headphones-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Наушники FocusSound" title="Наушники FocusSound" width="640" height="480">
           <p class="product-card__category">Аксессуары</p>
@@ -105,11 +100,11 @@
           <p class="product-card__price">8 990 руб.</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product-focussound.html" title="Посмотреть характеристики FocusSound">Подробнее</a>
-            <a class="button product-card__button" href="order.html?product=focussound" title="Оформить заявку на FocusSound">Заказать</a>
+            <button class="button product-card__button" type="button" data-add-cart="focussound">В корзину</button>
           </div>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="codekeys">
           <img class="product-card__image" src="images/product-keyboard-640.png" srcset="images/product-keyboard-320.png 320w, images/product-keyboard-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Клавиатура CodeKeys" title="Клавиатура CodeKeys" width="640" height="480">
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">CodeKeys</h3>
@@ -117,7 +112,7 @@
           <p class="product-card__price">6 490 руб.</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product-codekeys.html" title="Посмотреть характеристики CodeKeys">Подробнее</a>
-            <a class="button product-card__button" href="order.html?product=codekeys" title="Оформить заявку на CodeKeys">Заказать</a>
+            <button class="button product-card__button" type="button" data-add-cart="codekeys">В корзину</button>
           </div>
         </article>
         </div>
@@ -159,6 +154,8 @@
 
   <a class="back-to-top" href="#top" aria-label="Вернуться наверх" title="Вернуться к началу страницы">↑</a>
   <script src="js/data.js" defer></script>
+  <p id="shop-notice" class="shop-notice" role="status"></p>
   <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
 </body>
 </html>
