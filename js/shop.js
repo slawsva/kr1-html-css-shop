@@ -1,9 +1,3 @@
-const shopProducts = [
-  { id: 'studybook', name: 'StudyBook 14', price: 59990, category: 'Ноутбуки', page: 'product.html' },
-  { id: 'notetab', name: 'NoteTab 11', price: 34990, category: 'Планшеты', page: 'product-notetab.html' },
-  { id: 'focussound', name: 'FocusSound', price: 8990, category: 'Аксессуары', page: 'product-focussound.html' },
-  { id: 'codekeys', name: 'CodeKeys', price: 6490, category: 'Аксессуары', page: 'product-codekeys.html' },
-];
 const cartKey = 'shopproject-cart-v1';
 function readCart() {
   try {
@@ -14,7 +8,12 @@ function readCart() {
 }
 let shoppingCart = readCart();
 const shopNotice = document.getElementById('shop-notice');
-function notice(message) { shopNotice.textContent = message; }
+let noticeTimer;
+function notice(message) {
+  clearTimeout(noticeTimer);
+  shopNotice.textContent = message;
+  noticeTimer = setTimeout(() => { shopNotice.textContent = ''; }, 5000);
+}
 
 function renderCart() {
   const panel = document.getElementById('cart-items');

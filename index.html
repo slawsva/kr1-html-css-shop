@@ -7,28 +7,24 @@
   <meta name="description" content="Ноутбуки, планшеты, наушники и клавиатуры. Сравните характеристики и соберите свой набор техники.">
   <title>Форма — техника для работы и жизни</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js?v=space-1"></script>
+  <link rel="stylesheet" href="css/style.css?v=space-1">
+  <link rel="stylesheet" href="css/responsive.css?v=space-1">
+  <link rel="stylesheet" href="css/features.css?v=space-1">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">
-        <span class="brand-mark" aria-hidden="true"></span><span class="brand-word">форма<span class="brand-dot">.</span></span>
-      </a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
-          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li><a class="site-nav__link" href="category-accessories.html">Аксессуары</a></li>
-          <li><a class="site-nav__link" href="about.html">О нас</a></li>
-          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span id="cart-count" class="cart-count">0</span></a></li>
-        </ul>
-      </nav>
+  <header class="site-header"><div class="site-header__inner">
+    <a class="site-header__logo" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">форма<span class="brand-dot">.</span></span></a>
+    <nav class="site-nav" aria-label="Основная навигация"><ul class="site-nav__list"><li><a class="site-nav__link" href="catalog.html">Каталог</a></li><li><a class="site-nav__link" href="finder.html">Подбор техники</a></li><li><a class="site-nav__link" href="about.html">О нас</a></li><li><a class="site-nav__link" href="contacts.html">Контакты</a></li></ul></nav>
+    <div class="header-tools" aria-label="Ваши инструменты">
+      <a class="header-tool" href="favorites.html" aria-label="Избранное" title="Избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span data-favorite-count>0</span></a>
+      <a class="header-tool" href="compare.html" aria-label="Сравнение" title="Сравнение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16V7"/></svg><span data-compare-count>0</span></a>
+      <a class="header-tool" href="cart.html" aria-label="Корзина" title="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cart-count">0</span></a>
+      <a class="header-tool" href="account.html" aria-label="Личный кабинет" title="Личный кабинет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <button class="header-tool" id="theme-toggle" type="button" aria-label="Включить тёмную тему" title="Переключить тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg></button>
     </div>
-  </header>
+  </div></header>
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
@@ -71,7 +67,7 @@
       </div>
 
       <div class="products-grid products-grid--preview">
-        <article class="product-card product-card--hit">
+        <article class="product-card product-card--hit" data-product-id="studybook">
           <span class="product-card__badge">16 ГБ RAM</span>
           <img class="product-card__image" src="images/store-laptop.jpg" loading="lazy" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="900" height="675">
           <h3 class="product-card__title">StudyBook 14</h3>
@@ -81,9 +77,12 @@
             <a class="button button--secondary product-card__button" href="product.html" title="Посмотреть характеристики StudyBook 14">Подробнее</a>
             <button class="button product-card__button" type="button" data-product="StudyBook 14" title="Открыть заявку на StudyBook 14">Заявка</button>
           </div>
-        </article>
+        <button class="quick-view-button" type="button" data-quick-view="studybook">Быстрый просмотр</button><div class="product-tools" aria-label="Действия с товаром">
+  <button type="button" class="tool-button" data-favorite="studybook" aria-pressed="false" aria-label="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span data-favorite-label>В избранное</span></button>
+  <button type="button" class="tool-button" data-compare="studybook" aria-pressed="false" aria-label="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16V7"/></svg><span data-compare-label>Сравнить</span></button>
+ </div></article>
 
-        <article class="product-card product-card--new">
+        <article class="product-card product-card--new" data-product-id="notetab">
           <span class="product-card__badge product-card__badge--new">11 дюймов</span>
           <img class="product-card__image" src="images/store-tablet.jpg" loading="lazy" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="900" height="675">
           <h3 class="product-card__title">NoteTab 11</h3>
@@ -93,9 +92,12 @@
             <a class="button button--secondary product-card__button" href="product-notetab.html" title="Посмотреть характеристики NoteTab 11">Подробнее</a>
             <button class="button product-card__button" type="button" data-product="NoteTab 11" title="Открыть заявку на NoteTab 11">Заявка</button>
           </div>
-        </article>
+        <button class="quick-view-button" type="button" data-quick-view="notetab">Быстрый просмотр</button><div class="product-tools" aria-label="Действия с товаром">
+  <button type="button" class="tool-button" data-favorite="notetab" aria-pressed="false" aria-label="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span data-favorite-label>В избранное</span></button>
+  <button type="button" class="tool-button" data-compare="notetab" aria-pressed="false" aria-label="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16V7"/></svg><span data-compare-label>Сравнить</span></button>
+ </div></article>
 
-        <article class="product-card product-card--discount">
+        <article class="product-card product-card--discount" data-product-id="focussound">
           <span class="product-card__badge product-card__badge--discount">Шумоподавление</span>
           <img class="product-card__image" src="images/store-headphones.jpg" loading="lazy" alt="Наушники FocusSound" title="Наушники FocusSound" width="900" height="675">
           <h3 class="product-card__title">FocusSound</h3>
@@ -105,10 +107,14 @@
             <a class="button button--secondary product-card__button" href="product-focussound.html" title="Посмотреть характеристики FocusSound">Подробнее</a>
             <button class="button product-card__button" type="button" data-product="FocusSound" title="Открыть заявку на FocusSound">Заявка</button>
           </div>
-        </article>
+        <button class="quick-view-button" type="button" data-quick-view="focussound">Быстрый просмотр</button><div class="product-tools" aria-label="Действия с товаром">
+  <button type="button" class="tool-button" data-favorite="focussound" aria-pressed="false" aria-label="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span data-favorite-label>В избранное</span></button>
+  <button type="button" class="tool-button" data-compare="focussound" aria-pressed="false" aria-label="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16V7"/></svg><span data-compare-label>Сравнить</span></button>
+ </div></article>
       </div>
     </section>
 
+    <section class="finder-banner"><div><p class="eyebrow">Не знаете, с чего начать</p><h2>Подберём технику<br>под ваш ритм.</h2><p>Расскажите о задаче и бюджете — мы поможем сузить выбор.</p></div><a class="button" href="finder.html">Начать подбор →</a></section>
     <section class="brand-story" aria-labelledby="story-title">
       <div class="brand-story__intro">
         <p class="eyebrow">О магазине</p>
@@ -220,6 +226,7 @@
         </div>
       </form>
     </dialog>
+<section class="section" id="recent-section" aria-labelledby="recent-title" hidden><div class="section__header"><h2 class="section__title" id="recent-title">Вы недавно смотрели</h2><button class="text-button" type="button" data-clear-history>Очистить историю</button></div><div id="recent-products" class="products-grid products-grid--recent"></div></section>
   </main>
 
   <footer class="site-footer" id="contacts">
@@ -238,7 +245,11 @@
         <a href="order.html">Заявка</a>
         <a href="about.html">О нас</a>
         <a href="contacts.html">Контакты</a>
-        <a href="catalog.html#comparison">Сравнение</a>
+        <a href="compare.html">Сравнение</a>
+        <a href="favorites.html">Избранное</a>
+        <a href="account.html">Личный кабинет</a>
+        <a href="review.html">Написать отзыв</a>
+        <a href="finder.html">Подбор техники</a>
         <a href="index.html#faq">Частые вопросы</a>
       </nav>
       <small>© 2026 Форма. Все права защищены.</small>
@@ -247,8 +258,10 @@
 
   <a class="back-to-top" href="#top" aria-label="Вернуться наверх" title="Вернуться к началу страницы">↑</a>
   <script src="js/data.js" defer></script>
+  <script src="js/products.js?v=space-1" defer></script>
   <p id="shop-notice" class="shop-notice" role="status"></p>
   <script src="js/main.js" defer></script>
-  <script src="js/shop.js" defer></script>
+  <script src="js/shop.js?v=space-1" defer></script>
+  <script src="js/features.js?v=space-1" defer></script>
 </body>
 </html>
