@@ -17,7 +17,9 @@
   .products-grid--preview, .advantages-grid, .reviews__list, .contacts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .product-detail { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
   .order-form--page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .site-footer__inner { align-items: center; flex-direction: row; justify-content: space-between; }
+  .contact-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .site-footer__inner { display: grid; grid-template-columns: minmax(175px, .7fr) minmax(0, 1.3fr); gap: 22px 40px; align-items: start; }
+  .site-footer small { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid #35405e; }
 }
 
 @media (min-width: 1024px) {

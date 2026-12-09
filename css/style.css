@@ -153,9 +153,15 @@ h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
 .spec-table__cell--label { font-weight: 650; }
 
 .review-card, .contact-card, .aside-info { padding: clamp(20px, 3vw, 30px); }
-.review-card h3, .contact-card h2, .aside-info h2 { margin-bottom: 8px; font-size: 1.22rem; letter-spacing: -.025em; }
+.review-card h3, .contact-card__title, .aside-info h2 { margin-bottom: 8px; font-size: 1.22rem; letter-spacing: -.025em; }
 .review-card p, .contact-card p, .aside-info p { margin-bottom: 12px; color: var(--muted); }
 .aside-info p:last-child { margin-bottom: 0; }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.contact-list { display: grid; gap: 14px; margin: 18px 0; }
+.contact-list dt { color: var(--muted); font-size: .86rem; }
+.contact-list dd { margin: 3px 0 0; font-weight: 650; overflow-wrap: anywhere; }
+.contact-note { font-size: .88rem; }
+.contact-map { display: block; width: 100%; min-height: 340px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); }
 .faq__item { margin-top: 9px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .faq__question { padding: 14px 0; font-weight: 650; cursor: pointer; }
 .faq__answer { padding-bottom: 16px; color: var(--muted); }
@@ -203,6 +209,7 @@ textarea.order-form__input { resize: vertical; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .footer-nav a { color: #e6ebff; text-decoration: none; font-weight: 600; }
 .footer-nav a:hover { text-decoration: underline; }
+.site-footer small { color: #c4cde8; }
 .back-to-top { position: fixed; z-index: 4; right: 12px; bottom: 12px; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); box-shadow: var(--shadow); text-decoration: none; }
 .shop-notice { position: fixed; z-index: 6; left: 12px; bottom: 12px; max-width: min(420px, calc(100% - 72px)); padding: 12px 16px; border-radius: 12px; background: #142348; color: #fff; box-shadow: var(--shadow); }
 .shop-notice:empty { display: none; }
