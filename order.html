@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Страница оформления заявки учебного интернет-магазина.">
-  <title>Оформление заявки</title>
+  <meta name="description" content="Форма для подготовки заявки на выбранный товар.">
+  <title>Оформление заявки — ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -12,17 +12,16 @@
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html" title="Перейти на главную страницу">ShopProject</a>
-
+      <a class="site-header__logo" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>ShopProject
+      </a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html" title="Перейти на главную страницу">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html" title="Открыть каталог товаров">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html" title="Открыть контактную информацию">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages" title="Перейти к преимуществам магазина">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular" title="Перейти к популярным товарам">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts" title="Перейти к разделу обратной связи">Обратная связь</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="category-accessories.html">Аксессуары</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Помощь</a></li>
+          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span id="cart-count" class="cart-count">0</span></a></li>
         </ul>
       </nav>
     </div>
@@ -37,13 +36,13 @@
     <section class="page-intro">
       <p class="page-intro__eyebrow">Заявка</p>
       <h1 class="page-intro__title">Оформление заявки</h1>
-      <p class="page-intro__text">Заполните форму, чтобы получить консультацию по товару или условиям заказа.</p>
+      <p class="page-intro__text">Выберите товар и проверьте данные заявки. Форма работает в браузере, данные остаются на устройстве.</p>
     </section>
 
     <section class="form-section">
       <div class="form-section__content">
         <h2 class="form-section__title">Данные для связи</h2>
-        <p class="form-section__text">Поля с именем, e-mail, телефоном, товаром и согласием обязательны для заполнения.</p>
+        <p class="form-section__text">Укажите имя, электронную почту, телефон и товар.</p>
       </div>
       <form class="order-form order-form--page" id="order-form" action="#" method="post">
         <div class="order-form__field">
@@ -81,23 +80,34 @@
         <div class="order-form__field order-form__field--wide">
           <label class="order-form__checkbox" for="agreement">
             <input class="order-form__checkbox-control" type="checkbox" id="agreement" name="agreement" required>
-            Согласен на обработку данных
+            Подтверждаю правильность данных
           </label>
         </div>
 
         <div class="order-form__actions">
-          <button class="button" id="submit-order" type="submit" disabled title="Проверить данные заявки">Отправить заявку</button>
+          <button class="button" id="submit-order" type="submit" disabled title="Проверить данные заявки">Проверить заявку</button>
           <button class="button button--secondary" type="reset" title="Очистить поля формы">Очистить</button>
         </div>
       </form>
-      <p class="success-message" id="success-message" role="status" hidden>Данные проверены. Это учебная форма: заявка не отправляется на сервер.</p>
+      <p class="success-message" id="success-message" role="status" hidden>Поля заполнены корректно. Данные не отправлены.</p>
     </section>
   </main>
 
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
-      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div>
+        <a class="site-header__logo" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>ShopProject
+        </a>
+        <p>Ноутбуки, планшеты и аксессуары.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="catalog.html">Каталог</a>
+        <a href="catalog.html#comparison">Сравнение</a>
+        <a href="index.html#faq">Частые вопросы</a>
+        <a href="contacts.html">Помощь</a>
+      </nav>
+      <small>© 2026 ShopProject</small>
     </div>
   </footer>
 

@@ -99,6 +99,11 @@ const catalogForm = document.getElementById('catalog-tools');
 if (catalogForm) {
   const grid = document.getElementById('catalog-grid');
   const cards = [...grid.querySelectorAll('.product-card')];
+  const initialCategory = new URLSearchParams(location.search).get('category');
+  const categorySelect = catalogForm.elements.category;
+  if ([...categorySelect.options].some(option => option.value === initialCategory)) {
+    categorySelect.value = initialCategory;
+  }
   function updateCatalog() {
     const { query, category, minimum, maximum, sort } = catalogForm.elements;
     const low = minimum.value === '' ? 0 : Number(minimum.value);

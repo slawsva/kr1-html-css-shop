@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Главная страница учебного интернет-магазина с популярными товарами и преимуществами.">
-  <title>Учебный интернет-магазин</title>
+  <meta name="description" content="Ноутбуки, планшеты, наушники и клавиатуры. Сравните характеристики и соберите свой набор техники.">
+  <title>ShopProject — техника для работы и жизни</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -12,100 +12,94 @@
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html" title="Перейти на главную страницу">ShopProject</a>
-
+      <a class="site-header__logo" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>ShopProject
+      </a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page" title="Перейти на главную страницу">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html" title="Открыть каталог товаров">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html" title="Открыть контактную информацию">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages" title="Перейти к преимуществам магазина">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular" title="Перейти к популярным товарам">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts" title="Перейти к разделу обратной связи">Обратная связь</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="category-accessories.html">Аксессуары</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Помощь</a></li>
+          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span id="cart-count" class="cart-count">0</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero__content">
-        <p class="hero__eyebrow">Каталог техники для учебного проекта</p>
-        <h1 class="hero__title">Учебный интернет-магазин</h1>
-        <p class="hero__text">
-          Ноутбуки, планшеты и аксессуары для лекций, домашних заданий и первых проектов.
-          Выберите устройство и оставьте заявку на консультацию.
-        </p>
+        <h1 class="hero__title" id="hero-title">Техника на каждый день</h1>
+        <p class="hero__text">Ноутбуки, планшеты и аксессуары для работы, творчества и отдыха.</p>
         <div class="hero__actions">
-          <a class="button" href="catalog.html" title="Открыть каталог товаров">Перейти в каталог</a>
-          <a class="button button--secondary" href="#advantages" title="Перейти к преимуществам магазина">Преимущества</a>
-          <a class="button button--secondary" href="order.html" title="Открыть форму заявки">Оставить заявку</a>
+          <a class="button" href="catalog.html">Открыть каталог <span aria-hidden="true">→</span></a>
+          <a class="button button--secondary" href="catalog.html#comparison">Сравнить модели</a>
         </div>
       </div>
       <div class="hero__media" aria-hidden="true">
-        <picture><source media="(min-width: 768px)" srcset="images/hero-device-640.png"><img src="images/hero-device-320.png" alt="" width="640" height="480"></picture>
+        <img src="images/storefront-hero.jpg" alt="" width="1400" height="933" fetchpriority="high">
       </div>
     </section>
 
-    <section class="section" id="advantages">
-      <h2 class="section__title">Всё для учёбы</h2>
+    <section class="section" id="advantages" aria-labelledby="discover-title">
+      <h2 class="section__title" id="discover-title">Категории</h2>
       <div class="advantages-grid">
-        <article class="advantage-card">
-          <h3 class="advantage-card__title">Для занятий каждый день</h3>
-          <p class="advantage-card__text">Лёгкие устройства для конспектов, видеосвязи и работы с документами.</p>
-        </article>
-        <article class="advantage-card">
-          <h3 class="advantage-card__title">Понятный каталог</h3>
-          <p class="advantage-card__text">Описание, цена и характеристики помогут сравнить устройства.</p>
-        </article>
-        <article class="advantage-card">
-          <h3 class="advantage-card__title">Помощь с выбором</h3>
-          <p class="advantage-card__text">Расскажите, для каких задач нужна техника, и задайте вопросы в заявке.</p>
-        </article>
+        <a class="category-tile" href="catalog.html?category=%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8">
+          <img src="images/store-laptop.jpg" alt="" width="360" height="270" loading="lazy">
+          <span>Ноутбуки</span><span class="category-tile__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="category-tile" href="catalog.html?category=%D0%9F%D0%BB%D0%B0%D0%BD%D1%88%D0%B5%D1%82%D1%8B">
+          <img src="images/store-tablet.jpg" alt="" width="360" height="270" loading="lazy">
+          <span>Планшеты</span><span class="category-tile__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="category-tile" href="category-accessories.html">
+          <img src="images/store-headphones.jpg" alt="" width="360" height="270" loading="lazy">
+          <span>Аксессуары</span><span class="category-tile__arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
     <section class="section" id="popular">
       <div class="section__header">
-        <h2 class="section__title">Популярные товары</h2>
+        <h2 class="section__title">Техника в каталоге</h2>
         <a class="section__link" href="catalog.html" title="Открыть каталог товаров">Смотреть все</a>
       </div>
 
       <div class="products-grid products-grid--preview">
         <article class="product-card product-card--hit">
-          <span class="product-card__badge">Хит</span>
-          <img class="product-card__image" src="images/product-laptop-640.png" srcset="images/product-laptop-320.png 320w, images/product-laptop-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="640" height="480">
+          <span class="product-card__badge">16 ГБ RAM</span>
+          <img class="product-card__image" src="images/store-laptop.jpg" loading="lazy" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="900" height="675">
           <h3 class="product-card__title">StudyBook 14</h3>
-          <p class="product-card__description">Лёгкий ноутбук для учёбы, презентаций и веб-разработки.</p>
-          <p class="product-card__price">59 990 руб.</p>
+          <p class="product-card__description">Компактный ноутбук с 16 ГБ памяти и SSD на 512 ГБ.</p>
+          <p class="product-card__price">59 990 ₽</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product.html" title="Посмотреть характеристики StudyBook 14">Подробнее</a>
-            <button class="button product-card__button" type="button" data-product="StudyBook 14" title="Открыть заявку на StudyBook 14">Заказать</button>
+            <button class="button product-card__button" type="button" data-product="StudyBook 14" title="Открыть заявку на StudyBook 14">Заявка</button>
           </div>
         </article>
 
         <article class="product-card product-card--new">
-          <span class="product-card__badge product-card__badge--new">Новинка</span>
-          <img class="product-card__image" src="images/product-tablet-640.png" srcset="images/product-tablet-320.png 320w, images/product-tablet-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="640" height="480">
+          <span class="product-card__badge product-card__badge--new">11 дюймов</span>
+          <img class="product-card__image" src="images/store-tablet.jpg" loading="lazy" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="900" height="675">
           <h3 class="product-card__title">NoteTab 11</h3>
-          <p class="product-card__description">Планшет для конспектов, просмотра лекций и работы с файлами.</p>
-          <p class="product-card__price">34 990 руб.</p>
+          <p class="product-card__description">Планшет с 11-дюймовым экраном для чтения и заметок.</p>
+          <p class="product-card__price">34 990 ₽</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product-notetab.html" title="Посмотреть характеристики NoteTab 11">Подробнее</a>
-            <button class="button product-card__button" type="button" data-product="NoteTab 11" title="Открыть заявку на NoteTab 11">Заказать</button>
+            <button class="button product-card__button" type="button" data-product="NoteTab 11" title="Открыть заявку на NoteTab 11">Заявка</button>
           </div>
         </article>
 
         <article class="product-card product-card--discount">
-          <span class="product-card__badge product-card__badge--discount">Скидка</span>
-          <img class="product-card__image" src="images/product-headphones-640.png" srcset="images/product-headphones-320.png 320w, images/product-headphones-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Наушники FocusSound" title="Наушники FocusSound" width="640" height="480">
+          <span class="product-card__badge product-card__badge--discount">Шумоподавление</span>
+          <img class="product-card__image" src="images/store-headphones.jpg" loading="lazy" alt="Наушники FocusSound" title="Наушники FocusSound" width="900" height="675">
           <h3 class="product-card__title">FocusSound</h3>
-          <p class="product-card__description">Беспроводные наушники с шумоподавлением для занятий.</p>
-          <p class="product-card__price">8 990 руб.</p>
+          <p class="product-card__description">Беспроводные наушники с активным шумоподавлением.</p>
+          <p class="product-card__price">8 990 ₽</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product-focussound.html" title="Посмотреть характеристики FocusSound">Подробнее</a>
-            <button class="button product-card__button" type="button" data-product="FocusSound" title="Открыть заявку на FocusSound">Заказать</button>
+            <button class="button product-card__button" type="button" data-product="FocusSound" title="Открыть заявку на FocusSound">Заявка</button>
           </div>
         </article>
       </div>
@@ -116,57 +110,45 @@
       <p class="section__text">Ответы помогут выбрать устройство и разобраться с заявкой.</p>
       <details class="faq__item">
         <summary class="faq__question">Что выбрать для программирования: ноутбук или планшет?</summary>
-        <p class="faq__answer">StudyBook 14 подходит для редактора кода и учебных проектов. NoteTab 11 удобнее для чтения, лекций и рукописных конспектов. Сравните устройства в <a href="catalog.html#comparison">таблице каталога</a>.</p>
+        <p class="faq__answer">StudyBook 14 подходит для редактора кода и работы с документами. NoteTab 11 удобнее для чтения, лекций и рукописных конспектов. Сравните устройства в <a href="catalog.html#comparison">таблице каталога</a>.</p>
       </details>
       <details class="faq__item">
         <summary class="faq__question">Как оставить заявку на выбранный товар?</summary>
-        <p class="faq__answer">На главной нажмите «Заказать» в карточке: откроется окно с выбранным товаром. В каталоге эта кнопка ведёт на страницу заявки и автоматически выбирает товар.</p>
+        <p class="faq__answer">На главной нажмите «Заявка». На странице товара кнопка «Оформить заявку» откроет форму с выбранной моделью.</p>
       </details>
       <details class="faq__item">
         <summary class="faq__question">Можно ли купить товар и оплатить его на сайте?</summary>
-        <p class="faq__answer">Это учебный магазин. Оплаты и настоящих заказов нет: форма проверяет данные и показывает сообщение, но не отправляет заявку на сервер.</p>
+        <p class="faq__answer">Онлайн-оплата недоступна. Форму можно заполнить и проверить прямо в браузере.</p>
       </details>
       <details class="faq__item">
-        <summary class="faq__question">Где найти аксессуары для учебного места?</summary>
+        <summary class="faq__question">Где найти аксессуары для рабочего места?</summary>
         <p class="faq__answer">Откройте <a href="category-accessories.html">категорию «Аксессуары»</a>: в ней собраны наушники FocusSound и клавиатура CodeKeys с описаниями и ссылками на характеристики.</p>
       </details>
     </section>
 
-    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
-      <h2 class="section__title" id="reviews-title">Отзывы об учебных сценариях</h2>
-      <p class="section__text">Демонстрационные отзывы для макета. Персонажи и тексты вымышлены; это не отзывы настоящих покупателей.</p>
+    <section class="section" id="reviews" aria-labelledby="picks-title">
+      <h2 class="section__title" id="picks-title">Что подойдёт для ваших задач</h2>
       <div class="reviews__list">
         <article class="review-card">
-          <h3 class="review-card__title">StudyBook 14 — для проектов</h3>
-          <blockquote class="review-card__quote">«Мне удобно держать рядом редактор кода, браузер и конспект. Компактный экран помогает брать ноутбук на занятия».</blockquote>
-          <p class="review-card__author">Алексей · учебный пример</p>
-          <a class="review-card__link" href="product.html">Характеристики StudyBook 14</a>
+          <h3 class="review-card__title">Работа в дороге</h3>
+          <p>StudyBook 14 весит 1,35 кг. На 14-дюймовом экране удобно работать с документами и держать под рукой видеосвязь.</p>
+          <a class="review-card__link" href="product.html">StudyBook 14 →</a>
         </article>
         <article class="review-card">
-          <h3 class="review-card__title">NoteTab 11 — для конспектов</h3>
-          <blockquote class="review-card__quote">«Использую планшет для чтения материалов и записей на лекциях. Для работы с кодом всё же выбираю ноутбук».</blockquote>
-          <p class="review-card__author">Мария · учебный пример</p>
-          <a class="review-card__link" href="product-notetab.html">Характеристики NoteTab 11</a>
+          <h3 class="review-card__title">Заметки от руки</h3>
+          <p>NoteTab 11 подойдёт для чтения, коротких записей и работы с файлами вне рабочего стола.</p>
+          <a class="review-card__link" href="product-notetab.html">NoteTab 11 →</a>
         </article>
         <article class="review-card">
-          <h3 class="review-card__title">FocusSound — для лекций</h3>
-          <blockquote class="review-card__quote">«Наушники помогают слушать записи лекций и участвовать в обсуждении проекта через встроенный микрофон».</blockquote>
-          <p class="review-card__author">Даниил · учебный пример</p>
-          <a class="review-card__link" href="product-focussound.html">Характеристики FocusSound</a>
+          <h3 class="review-card__title">Тише вокруг</h3>
+          <p>FocusSound с активным шумоподавлением пригодятся в дороге и помогут сосредоточиться в общем пространстве.</p>
+          <a class="review-card__link" href="product-focussound.html">FocusSound →</a>
         </article>
       </div>
     </section>
 
-    <aside class="aside-info">
-      <h2 class="aside-info__title">Как выбрать устройство</h2>
-      <p class="aside-info__text">
-        Для работы с кодом выбирайте ноутбук, для конспектов — планшет.
-        Наушники и удобная клавиатура помогут обустроить рабочее место.
-      </p>
-    </aside>
-
     <p class="success-message" id="success-message" role="status" hidden>
-      Данные проверены. Это учебная форма: заявка не отправляется на сервер.
+      Поля заполнены корректно. Данные не отправлены.
     </p>
 
     <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
@@ -212,12 +194,12 @@
         <div class="order-form__field order-form__field--wide">
           <label class="order-form__checkbox" for="agreement">
             <input class="order-form__checkbox-control" type="checkbox" id="agreement" name="agreement" required>
-            Согласен на обработку данных
+            Подтверждаю правильность данных
           </label>
         </div>
 
         <div class="order-form__actions">
-          <button class="button" id="submit-order" type="submit" disabled title="Проверить данные заявки">Отправить заявку</button>
+          <button class="button" id="submit-order" type="submit" disabled title="Проверить данные заявки">Проверить заявку</button>
           <button class="button button--secondary" type="button" id="close-order-dialog" title="Закрыть окно заявки">Закрыть</button>
         </div>
       </form>
@@ -226,8 +208,19 @@
 
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
-      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div>
+        <a class="site-header__logo" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>ShopProject
+        </a>
+        <p>Ноутбуки, планшеты и аксессуары.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="catalog.html">Каталог</a>
+        <a href="catalog.html#comparison">Сравнение</a>
+        <a href="index.html#faq">Частые вопросы</a>
+        <a href="contacts.html">Помощь</a>
+      </nav>
+      <small>© 2026 ShopProject</small>
     </div>
   </footer>
 

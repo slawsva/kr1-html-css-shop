@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог товаров учебного интернет-магазина со статическими фильтрами и карточками.">
-  <title>Каталог товаров — Учебный интернет-магазин</title>
+  <meta name="description" content="Каталог ноутбуков, планшетов и аксессуаров с поиском, фильтрами и сравнением.">
+  <title>Каталог — ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -12,17 +12,16 @@
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html" title="Перейти на главную страницу">ShopProject</a>
-
+      <a class="site-header__logo" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>ShopProject
+      </a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html" title="Перейти на главную страницу">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page" title="Открыть каталог товаров">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html" title="Открыть контактную информацию">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages" title="Перейти к преимуществам магазина">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular" title="Перейти к популярным товарам">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts" title="Перейти к разделу обратной связи">Обратная связь</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a class="site-nav__link" href="category-accessories.html">Аксессуары</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Помощь</a></li>
+          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span id="cart-count" class="cart-count">0</span></a></li>
         </ul>
       </nav>
     </div>
@@ -35,14 +34,12 @@
     </nav>
 
     <section class="page-intro">
-      <p class="page-intro__eyebrow">Каталог</p>
-      <h1 class="page-intro__title">Товары для учёбы и разработки</h1>
-      <p class="page-intro__text">Выберите устройство, сравните категории и отправьте заявку на консультацию.</p>
+      <h1 class="page-intro__title">Каталог техники</h1>
+      <p class="page-intro__text">Найдите нужную модель по категории или цене и сравните характеристики.</p>
     </section>
 
     <section class="section" aria-labelledby="categories-title">
       <h2 class="section__title" id="categories-title">Категории</h2>
-      <p class="section__text">Подбираете технику для рабочего места? В отдельной категории собраны наушники и клавиатура.</p>
       <a class="button button--secondary" href="category-accessories.html">Аксессуары · 2 товара</a>
       <a class="button button--secondary" href="#comparison">Сравнить все товары</a>
     </section>
@@ -62,16 +59,16 @@
       </aside>
 
       <section class="catalog-products">
-        <h2 class="catalog-products__title">Список товаров</h2>
+        <h2 class="catalog-products__title">Все товары</h2>
         <p id="catalog-count" role="status"></p><p id="catalog-empty" hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
         <div class="products-grid" id="catalog-grid">
         <article class="product-card product-card--hit" data-product-id="studybook">
-          <span class="product-card__badge">Хит</span>
-          <img class="product-card__image" src="images/product-laptop-640.png" srcset="images/product-laptop-320.png 320w, images/product-laptop-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="640" height="480">
+          <span class="product-card__badge">16 ГБ RAM</span>
+          <img class="product-card__image" src="images/store-laptop.jpg" loading="lazy" alt="Ноутбук StudyBook 14" title="Ноутбук StudyBook 14" width="900" height="675">
           <p class="product-card__category">Ноутбуки</p>
           <h3 class="product-card__title">StudyBook 14</h3>
           <p class="product-card__description">Компактный ноутбук с быстрым SSD и экраном 14 дюймов.</p>
-          <p class="product-card__price">59 990 руб.</p>
+          <p class="product-card__price">59 990 ₽</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product.html" title="Посмотреть характеристики StudyBook 14">Подробнее</a>
             <button class="button product-card__button" type="button" data-add-cart="studybook">В корзину</button>
@@ -79,12 +76,12 @@
         </article>
 
         <article class="product-card product-card--new" data-product-id="notetab">
-          <span class="product-card__badge product-card__badge--new">Новинка</span>
-          <img class="product-card__image" src="images/product-tablet-640.png" srcset="images/product-tablet-320.png 320w, images/product-tablet-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="640" height="480">
+          <span class="product-card__badge product-card__badge--new">11 дюймов</span>
+          <img class="product-card__image" src="images/store-tablet.jpg" loading="lazy" alt="Планшет NoteTab 11" title="Планшет NoteTab 11" width="900" height="675">
           <p class="product-card__category">Планшеты</p>
           <h3 class="product-card__title">NoteTab 11</h3>
-          <p class="product-card__description">Планшет для заметок, просмотра лекций и учебных материалов.</p>
-          <p class="product-card__price">34 990 руб.</p>
+          <p class="product-card__description">Планшет для заметок, чтения и работы с файлами.</p>
+          <p class="product-card__price">34 990 ₽</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product-notetab.html" title="Посмотреть характеристики NoteTab 11">Подробнее</a>
             <button class="button product-card__button" type="button" data-add-cart="notetab">В корзину</button>
@@ -92,12 +89,12 @@
         </article>
 
         <article class="product-card product-card--discount" data-product-id="focussound">
-          <span class="product-card__badge product-card__badge--discount">Скидка</span>
-          <img class="product-card__image" src="images/product-headphones-640.png" srcset="images/product-headphones-320.png 320w, images/product-headphones-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Наушники FocusSound" title="Наушники FocusSound" width="640" height="480">
+          <span class="product-card__badge product-card__badge--discount">Шумоподавление</span>
+          <img class="product-card__image" src="images/store-headphones.jpg" loading="lazy" alt="Наушники FocusSound" title="Наушники FocusSound" width="900" height="675">
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">FocusSound</h3>
           <p class="product-card__description">Наушники с шумоподавлением для занятий дома и в дороге.</p>
-          <p class="product-card__price">8 990 руб.</p>
+          <p class="product-card__price">8 990 ₽</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product-focussound.html" title="Посмотреть характеристики FocusSound">Подробнее</a>
             <button class="button product-card__button" type="button" data-add-cart="focussound">В корзину</button>
@@ -105,11 +102,11 @@
         </article>
 
         <article class="product-card" data-product-id="codekeys">
-          <img class="product-card__image" src="images/product-keyboard-640.png" srcset="images/product-keyboard-320.png 320w, images/product-keyboard-640.png 640w" sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw" loading="lazy" alt="Клавиатура CodeKeys" title="Клавиатура CodeKeys" width="640" height="480">
+          <img class="product-card__image" src="images/store-keyboard.jpg" loading="lazy" alt="Клавиатура CodeKeys" title="Клавиатура CodeKeys" width="900" height="675">
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">CodeKeys</h3>
           <p class="product-card__description">Механическая клавиатура для программирования и набора текста.</p>
-          <p class="product-card__price">6 490 руб.</p>
+          <p class="product-card__price">6 490 ₽</p>
           <div class="product-card__actions">
             <a class="button button--secondary product-card__button" href="product-codekeys.html" title="Посмотреть характеристики CodeKeys">Подробнее</a>
             <button class="button product-card__button" type="button" data-add-cart="codekeys">В корзину</button>
@@ -120,10 +117,10 @@
     </section>
     <section class="section comparison" id="comparison" aria-labelledby="comparison-title">
       <h2 class="section__title" id="comparison-title">Сравнение товаров</h2>
-      <p class="section__text" id="comparison-help">Сравните назначение, подключение и цену. Характеристики приведены для учебного примера. На узком экране таблицу можно прокручивать горизонтально.</p>
+      <p class="section__text" id="comparison-help">Сравните назначение, подключение и цену. На узком экране таблицу можно прокручивать горизонтально.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица сравнения товаров" aria-describedby="comparison-help">
         <table class="spec-table comparison__table">
-          <caption class="spec-table__caption">Четыре устройства для разных учебных задач</caption>
+          <caption class="spec-table__caption">Четыре устройства для разных задач</caption>
           <thead><tr>
             <th class="spec-table__cell spec-table__cell--head" scope="col">Параметр</th>
             <th class="spec-table__cell spec-table__cell--head" scope="col">StudyBook 14</th>
@@ -137,7 +134,7 @@
             <tr><th class="spec-table__cell spec-table__cell--label" scope="row">Ключевая характеристика</th><td class="spec-table__cell">16 ГБ памяти, 512 ГБ SSD</td><td class="spec-table__cell">Экран 11 дюймов, 128 ГБ</td><td class="spec-table__cell">Активное шумоподавление</td><td class="spec-table__cell">87 механических клавиш</td></tr>
             <tr><th class="spec-table__cell spec-table__cell--label" scope="row">Подключение / формат</th><td class="spec-table__cell">Самостоятельный компьютер</td><td class="spec-table__cell">Самостоятельный планшет</td><td class="spec-table__cell">Bluetooth 5.3</td><td class="spec-table__cell">USB-C</td></tr>
             <tr><th class="spec-table__cell spec-table__cell--label" scope="row">Автономность</th><td class="spec-table__cell">Не указана</td><td class="spec-table__cell">До 10 часов</td><td class="spec-table__cell">До 30 часов</td><td class="spec-table__cell">Питание по USB</td></tr>
-            <tr><th class="spec-table__cell spec-table__cell--label" scope="row">Цена</th><td class="spec-table__cell">59 990 руб.</td><td class="spec-table__cell">34 990 руб.</td><td class="spec-table__cell">8 990 руб.</td><td class="spec-table__cell">6 490 руб.</td></tr>
+            <tr><th class="spec-table__cell spec-table__cell--label" scope="row">Цена</th><td class="spec-table__cell">59 990 ₽</td><td class="spec-table__cell">34 990 ₽</td><td class="spec-table__cell">8 990 ₽</td><td class="spec-table__cell">6 490 ₽</td></tr>
             <tr><th class="spec-table__cell spec-table__cell--label" scope="row">Подробнее</th><td class="spec-table__cell"><a href="product.html">StudyBook 14</a></td><td class="spec-table__cell"><a href="product-notetab.html">NoteTab 11</a></td><td class="spec-table__cell"><a href="product-focussound.html">FocusSound</a></td><td class="spec-table__cell"><a href="product-codekeys.html">CodeKeys</a></td></tr>
           </tbody>
         </table>
@@ -147,8 +144,19 @@
 
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
-      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div>
+        <a class="site-header__logo" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>ShopProject
+        </a>
+        <p>Ноутбуки, планшеты и аксессуары.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="catalog.html">Каталог</a>
+        <a href="catalog.html#comparison">Сравнение</a>
+        <a href="index.html#faq">Частые вопросы</a>
+        <a href="contacts.html">Помощь</a>
+      </nav>
+      <small>© 2026 ShopProject</small>
     </div>
   </footer>
 

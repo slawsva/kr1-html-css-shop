@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Контактная информация учебного интернет-магазина и ссылка на форму заявки.">
+  <meta name="description" content="Выбранные товары, количество и общая стоимость.">
   <title>Корзина — ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -12,37 +12,49 @@
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html" title="Перейти на главную страницу">ShopProject</a>
-
+      <a class="site-header__logo" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>ShopProject
+      </a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html" title="Перейти на главную страницу">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html" title="Открыть каталог товаров">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html" title="Открыть контактную информацию">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages" title="Перейти к преимуществам магазина">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular" title="Перейти к популярным товарам">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts" title="Перейти к разделу обратной связи">Обратная связь</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="category-accessories.html">Аксессуары</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Помощь</a></li>
+          <li><a class="site-nav__link site-nav__link--active site-nav__link--cart" href="cart.html" aria-current="page">Корзина <span id="cart-count" class="cart-count">0</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="section">
+    <section class="section cart-panel">
       <h1 id="cart-heading" tabindex="-1">Корзина</h1>
       <p id="cart-empty">Корзина пуста. <a href="catalog.html">Открыть каталог</a></p>
       <ul id="cart-items" class="cart-list"></ul>
-      <p><strong>Итого: <span id="cart-total">0 ₽</span></strong></p>
-      <a class="button" href="catalog.html">Продолжить выбор</a>
-      <a class="button button--secondary" href="order.html">Перейти к заявке</a>
+      <div class="cart-total"><span>Итого</span><strong id="cart-total">0 ₽</strong></div>
+      <div class="cart-actions">
+        <a class="button" href="catalog.html">Продолжить выбор</a>
+        <a class="button button--secondary" href="order.html">Перейти к заявке</a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
-      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div>
+        <a class="site-header__logo" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>ShopProject
+        </a>
+        <p>Ноутбуки, планшеты и аксессуары.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="catalog.html">Каталог</a>
+        <a href="catalog.html#comparison">Сравнение</a>
+        <a href="index.html#faq">Частые вопросы</a>
+        <a href="contacts.html">Помощь</a>
+      </nav>
+      <small>© 2026 ShopProject</small>
     </div>
   </footer>
 

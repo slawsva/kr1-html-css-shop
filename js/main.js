@@ -92,8 +92,7 @@ if (orderForm) {
   });
 }
 
-// ПР 15: вывод результатов функций в консоль без пользовательских данных.
-console.group('ПР 15 — данные и функции товара');
+console.group('Данные товара');
 console.log('Цена:', formatPrice(practiceProduct.price));
 console.log('Цена со скидкой:', formatPrice(calculateDiscount(practiceProduct.price, practiceProduct.discountPercent)));
 console.log('Статус:', getProductStatus(practiceProduct));
