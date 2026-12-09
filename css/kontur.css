@@ -53,3 +53,44 @@ body.home-page { min-height: 300vh; }
   .site-header__logo { font-size: 1.22rem; gap: 3px; }
   .money-fields { grid-template-columns: 1fr; }
 }
+
+/* Возврат к началу страницы */
+.back-to-top {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #486553;
+  border-radius: 50%;
+  color: #d7edaf;
+  background: #193329;
+  font: 600 1.45rem/1 system-ui, sans-serif;
+  box-shadow: 0 4px 14px rgb(18 43 31 / 22%), inset 0 0 0 4px #264438;
+}
+html[data-theme="dark"] .back-to-top {
+  background: #c6df92;
+  color: #193329;
+  border-color: #aac37c;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 30%), inset 0 0 0 4px #b6d086;
+}
+.foot-top > a[href="#top"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #78987d;
+  border-radius: 24px;
+  color: #d7edaf;
+  font-weight: 600;
+  text-decoration: none;
+}
+.foot-top > a[href="#top"]:hover {
+  background: #c6df92;
+  color: #193329;
+}
+.back-to-top:focus-visible, .foot-top > a[href="#top"]:focus-visible {
+  outline: 3px solid #96be70;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .back-to-top { transition: transform .18s ease; }
+  .back-to-top:hover { transform: translateY(-3px); }
+}
