@@ -155,7 +155,7 @@
     const greeting = document.getElementById('profile-greeting');
     if (greeting) {
       greeting.textContent = space.profile.name ? `Привет, ${space.profile.name}!` : 'Рады знакомству';
-      document.getElementById('profile-avatar').textContent = space.profile.name ? [...space.profile.name][0].toLocaleUpperCase('ru') : 'Ф';
+      document.getElementById('profile-avatar').textContent = space.profile.name ? [...space.profile.name][0].toLocaleUpperCase('ru') : 'К';
     }
   }
   function render() { renderFavorites(); renderCompare(); renderRecent(); renderReviews(); renderProfile(); syncButtons(); }
