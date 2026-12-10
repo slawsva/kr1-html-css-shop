@@ -28,21 +28,46 @@ body.home-page { min-height: 300vh; }
 .studio-panel progress { width: 100%; accent-color: var(--accent); }
 .kontur-footer { background: #152e25; color: #f5f6ea; padding: clamp(30px,5vw,75px) var(--gutter) 32px; }
 .foot-wrap { max-width: 1224px; margin: auto; }
-.foot-top, .foot-base { border-block-end: 1px solid #455b50; }
-.foot-top { display: flex; justify-content: space-between; align-items: end; padding-bottom: 28px; }
 .kontur-footer a { color: #e2ecda; text-decoration: none; }
 .kontur-footer a:hover { color: #d3ef9f; text-decoration: underline; }
-.foot-brand { font-size: clamp(2.6rem,6vw,5.5rem); font-weight: 750; line-height: 1; }
+.foot-brand { font-size: clamp(2.6rem,5.5vw,4.8rem); font-weight: 750; line-height: 1; }
 .foot-brand .kontur-mark { width: .84em; height: .84em; }
-.foot-links { display: grid; grid-template-columns: 1.4fr repeat(3,1fr); gap: 30px; padding-block: 36px; }
-.foot-links p { font-size: 1.18rem; color: #c1d1c5; }
-.foot-links nav { display: grid; align-content: start; gap: 8px; }
-.foot-links h2 { color: #c7df96; font-size: .88rem; margin-bottom: 8px; }
-.foot-base { padding-top: 22px; border-block-end: 0; border-top: 1px solid #455b50; color: #c1d1c5; font-size: .85rem; }
+.foot-links {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 40px;
+}
+.foot-identity p { margin-top: 18px; font-size: 1.05rem; color: #c1d1c5; }
+.foot-links nav { display: grid; justify-items: start; align-content: start; gap: 9px; }
+.foot-links h2 { color: #c7df96; font-size: 1rem; margin-bottom: 8px; }
+.foot-base { padding: 22px 58px 0 0; border-top: 1px solid #455b50; color: #c1d1c5; font-size: .85rem; }
+
+.contact-list { gap: 0; margin-block: 12px 18px; }
+.contact-list > div { position: relative; padding: 13px 0 13px 56px; border-bottom: 1px solid var(--line); }
+.contact-list dt svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--link);
+}
+.contact-list dd { color: var(--ink); }
+.contact-list a { color: inherit; text-decoration: none; }
+.contact-list a:hover { color: var(--link); text-decoration: underline; }
+.contact-card .contact-note { margin-bottom: 0; }
+.contact-map { height: 100%; }
 @media(max-width:759px) {
   .studio-layout { grid-template-columns: 1fr; }
   .studio-photo { min-height: 190px; max-height: 240px; aspect-ratio: 2.5/1; }
-  .foot-links { grid-template-columns: 1fr 1fr; }
+  .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; font-size: .9rem; }
+  .foot-identity { grid-column: 1 / -1; }
+  .foot-links h2 { font-size: .95rem; }
   .site-nav__list { justify-content: flex-start; }
   .site-nav__link { padding-inline: 5px; }
   .kontur-mark { width: 27px; height: 27px; }
@@ -54,42 +79,18 @@ body.home-page { min-height: 300vh; }
   .money-fields { grid-template-columns: 1fr; }
 }
 
-/* Возврат к началу страницы */
+/* Контрастный кант остаётся виден на светлом фоне и поверх футера. */
 .back-to-top {
   width: 48px;
   height: 48px;
-  border: 1px solid #486553;
+  border: 2px solid #193329;
   border-radius: 50%;
-  color: #d7edaf;
-  background: #193329;
-  font: 600 1.45rem/1 system-ui, sans-serif;
-  box-shadow: 0 4px 14px rgb(18 43 31 / 22%), inset 0 0 0 4px #264438;
+  color: #11291e;
+  background: #d4f59d;
+  box-shadow: 0 0 0 2px #f8ffed, 0 5px 16px rgb(9 30 21 / 30%);
 }
-html[data-theme="dark"] .back-to-top {
-  background: #c6df92;
-  color: #193329;
-  border-color: #aac37c;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 30%), inset 0 0 0 4px #b6d086;
-}
-.foot-top > a[href="#top"] {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 18px;
-  border: 1px solid #78987d;
-  border-radius: 24px;
-  color: #d7edaf;
-  font-weight: 600;
-  text-decoration: none;
-}
-.foot-top > a[href="#top"]:hover {
-  background: #c6df92;
-  color: #193329;
-}
-.back-to-top:focus-visible, .foot-top > a[href="#top"]:focus-visible {
-  outline: 3px solid #96be70;
-  outline-offset: 3px;
-}
+.back-to-top:hover { color: #10291e; background: #e5ffbb; }
+.back-to-top:focus-visible { outline: 3px solid #49865d; outline-offset: 4px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .back-to-top { transition: transform .18s ease; }
   .back-to-top:hover { transform: translateY(-3px); }
