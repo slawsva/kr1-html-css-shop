@@ -1,3 +1,4 @@
+import { mountShopping } from './shopping.jsx';
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -81,3 +82,5 @@ function Studio({ initial }) {
 
 const mount = document.getElementById('studio-root');
 if (mount) createRoot(mount).render(<Studio initial={Number(mount.dataset.initial) || 0}/>);
+
+mountShopping();

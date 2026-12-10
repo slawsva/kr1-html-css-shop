@@ -1,4 +1,4 @@
-(() => {
+const shopSpace = (() => {
   'use strict';
   const key = 'forma-space-v1';
   const byId = id => shopProducts.find(product => product.id === id);
@@ -18,11 +18,7 @@
     };
   }
   let space = readSpace();
-  function rememberView(id) {
-    const recent = [id, ...space.recent.filter(value => value !== id)].slice(0, 4);
-    try { localStorage.setItem(key, JSON.stringify({ ...space, recent })); space.recent = recent; }
-    catch { /* Просмотр товара не требует доступа к хранилищу. */ }
-  }
+  const listeners = new Set();
   function save(next) {
     try { localStorage.setItem(key, JSON.stringify(next)); }
     catch { notice('Не удалось сохранить изменения. Проверьте доступ к хранилищу браузера.'); return false; }
@@ -58,6 +54,7 @@
   function syncButtons() {
     for (const [name, list, add, remove] of [['favorite', space.favorites, 'В избранное', 'Сохранено'], ['compare', space.comparison, 'Сравнить', 'В сравнении']]) {
       document.querySelectorAll(`[data-${name}]`).forEach(button => {
+        if (button.closest('[data-react-shop]')) return;
         const product = byId(button.dataset[name]); if (!product) return;
         const selected = list.includes(product.id);
         button.setAttribute('aria-pressed', String(selected));
@@ -70,70 +67,6 @@
     }
     document.querySelectorAll('.header-tool[href="favorites.html"]').forEach(node => node.setAttribute('aria-label', `Избранное, товаров ${space.favorites.length}`));
     document.querySelectorAll('.header-tool[href="compare.html"]').forEach(node => node.setAttribute('aria-label', `Сравнение, товаров ${space.comparison.length}`));
-  }
-  function renderFavorites() {
-    const grid = document.getElementById('favorites-products'); if (!grid) return;
-    grid.replaceChildren(...space.favorites.map(id => card(byId(id))));
-    document.getElementById('favorites-empty').hidden = space.favorites.length > 0;
-    document.querySelector('[data-clear-favorites]').hidden = !space.favorites.length;
-  }
-  function renderCompare() {
-    const picker = document.getElementById('compare-picker'); if (!picker) return;
-    picker.replaceChildren(...shopProducts.map(product => {
-      const button = action(product.name, 'data-select-compare', product.id, 'compare-chip');
-      button.setAttribute('aria-pressed', String(space.comparison.includes(product.id)));
-      button.setAttribute('aria-label', (space.comparison.includes(product.id) ? 'Убрать из сравнения — ' : 'Добавить в сравнение — ') + product.name);
-      return button;
-    }));
-    const selected = space.comparison.map(byId);
-    const toggle = document.getElementById('compare-differences');
-    toggle.disabled = selected.length < 2;
-    const root = document.getElementById('compare-table'); root.replaceChildren();
-    document.querySelector('[data-clear-comparison]').hidden = !selected.length;
-    document.getElementById('compare-help').textContent = selected.length < 2 ? 'Выберите минимум два товара, чтобы сравнить различия.' : `Выбрано товаров — ${selected.length}. Таблицу можно прокручивать по горизонтали.`;
-    if (!selected.length) {
-      const empty = element('div', 'empty-state'); empty.append(element('h3', '', 'Что будем сравнивать?'), element('p', '', 'Добавьте товары кнопками выше или в каталоге.')); root.append(empty); return;
-    }
-    const wrap = element('div', 'table-wrap'); wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Сравнение выбранных товаров');
-    const table = element('table', 'spec-table interactive-comparison');
-    table.append(element('caption', 'spec-table__caption', 'Характеристики выбранных товаров'));
-    const head = element('thead'); const heading = element('tr'); const first = element('th', 'spec-table__cell', 'Параметр'); first.scope = 'col'; heading.append(first);
-    selected.forEach(product => {
-      const cell = element('th', 'spec-table__cell'); cell.scope = 'col';
-      const image = element('img'); image.src = product.image; image.alt = ''; image.width = 120; image.height = 90;
-      cell.append(image, link(product.name, product.page), action('Убрать', 'data-select-compare', product.id, 'text-button')); heading.append(cell);
-    });
-    head.append(heading); table.append(head);
-    const body = element('tbody');
-    const rows = ['Цена', 'Категория', ...Object.keys(shopProducts[0].specs)];
-    rows.forEach(label => {
-      const values = selected.map(product => label === 'Цена' ? formatPrice(product.price) : label === 'Категория' ? product.category : product.specs[label]);
-      const different = new Set(values).size > 1;
-      if (toggle.checked && selected.length > 1 && !different) return;
-      const row = element('tr', different ? 'comparison-different' : '');
-      const th = element('th', 'spec-table__cell', label); th.scope = 'row'; row.append(th);
-      values.forEach(value => row.append(element('td', 'spec-table__cell', value)));
-      body.append(row);
-    });
-    table.append(body); wrap.append(table); root.append(wrap);
-  }
-  function renderRecent() {
-    const current = document.body.dataset.currentProduct;
-    const visible = space.recent.filter(id => id !== current);
-    const root = document.getElementById('recent-products');
-    if (root) { root.replaceChildren(...visible.map(id => card(byId(id)))); document.getElementById('recent-section').hidden = !visible.length; }
-    const history = document.getElementById('account-history');
-    if (history) {
-      history.replaceChildren();
-      if (!space.recent.length) history.append(element('p', 'muted', 'История пока пуста. Откройте любой товар в каталоге.'));
-      space.recent.forEach(id => {
-        const product = byId(id), item = element('div', 'history-item');
-        const image = element('img'); image.src = product.image; image.alt = ''; image.width = 96; image.height = 72;
-        const copy = element('div'); copy.append(link(product.name, product.page), element('p', 'muted', formatPrice(product.price)));
-        item.append(image, copy, action('Посмотреть', 'data-quick-view', product.id, 'text-button')); history.append(item);
-      });
-      history.closest('section').querySelector('[data-clear-history]').hidden = !space.recent.length;
-    }
   }
   function reviewArticle(review, editable = true) {
     const article = element('article', 'saved-review');
@@ -162,59 +95,18 @@
       document.getElementById('profile-avatar').textContent = space.profile.name ? [...space.profile.name][0].toLocaleUpperCase('ru') : 'К';
     }
   }
-  function render() { renderFavorites(); renderCompare(); renderRecent(); renderReviews(); renderProfile(); syncButtons(); }
-  const current = document.body.dataset.currentProduct;
-  if (byId(current)) rememberView(current);
+  function render() {
+    renderReviews();
+    renderProfile();
+    syncButtons();
+    listeners.forEach(listener => listener());
+  }
   render();
 
-  // Быстрый просмотр использует нативный dialog с возвратом фокуса к исходной кнопке.
-  const quick = element('dialog', 'quick-dialog'); quick.setAttribute('aria-labelledby', 'quick-title');
-  const close = element('button', 'dialog-close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Закрыть быстрый просмотр');
-  const quickContent = element('div', 'quick-content'); quick.append(close, quickContent); document.body.append(quick);
-  close.addEventListener('click', () => quick.close());
-  let quickTrigger;
-  quick.addEventListener('close', () => { renderRecent(); syncButtons(); if (quickTrigger?.isConnected) quickTrigger.focus(); else document.getElementById('main').focus(); });
-  quick.addEventListener('click', event => { if (event.target === quick) { const rect = quick.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) quick.close(); } });
-  function openQuick(id, trigger) {
-    const product = byId(id); if (!product) return;
-    quickTrigger = trigger;
-    rememberView(id);
-    const image = element('img', 'quick-image'); image.src = product.image; image.alt = productImageAlt(product); image.width = 900; image.height = 675;
-    const content = element('div', 'quick-copy');
-    const title = element('h2', '', product.name); title.id = 'quick-title';
-    const specs = element('dl', 'quick-specs');
-    Object.entries(product.specs).filter(([, value]) => value !== 'Не применимо' && !value.startsWith('Не указан')).slice(0, 4).forEach(([label, value]) => { specs.append(element('dt', '', label), element('dd', '', value)); });
-    const buttons = element('div', 'form-actions'); buttons.append(action('Добавить в корзину', 'data-add-cart', id, 'button'), link('Все характеристики', product.page, 'button button--secondary'));
-    const tools = element('div', 'product-tools'); tools.append(action('В избранное', 'data-favorite', id), action('Сравнить', 'data-compare', id));
-    const status = element('p', 'inline-status'); status.id = 'quick-status'; status.setAttribute('role', 'status');
-    content.append(element('p', 'eyebrow', product.category), title, element('p', 'muted', product.description), specs, element('p', 'product-detail__price', formatPrice(product.price)), buttons, tools, status);
-    quickContent.replaceChildren(image, content); syncButtons(); quick.showModal();
-  }
   document.addEventListener('click', event => {
-    const favorite = event.target.closest('[data-favorite]');
-    const compare = event.target.closest('[data-compare], [data-select-compare]');
-    if (favorite || compare) {
-      const button = favorite || compare;
-      const id = favorite ? button.dataset.favorite : button.dataset.compare || button.dataset.selectCompare;
-      if (!byId(id)) return;
-      const property = favorite ? 'favorites' : 'comparison';
-      const selected = space[property].includes(id);
-      const list = selected ? space[property].filter(value => value !== id) : [...space[property], id];
-      if (save({ ...space, [property]: list })) {
-        notice(`${byId(id).name} ${selected ? 'убран' : 'добавлен'} ${favorite ? (selected ? 'из избранного.' : 'в избранное.') : (selected ? 'из сравнения.' : 'в сравнение.')}`);
-        if (!button.isConnected) document.getElementById(favorite ? 'favorites-title' : 'compare-title')?.focus();
-      }
-    }
-    const quickButton = event.target.closest('[data-quick-view]'); if (quickButton) openQuick(quickButton.dataset.quickView, quickButton);
-    const add = event.target.closest('[data-add-cart]');
-    if (add && quick.open) document.getElementById('quick-status').textContent = shoppingCart[add.dataset.addCart] ? `${byId(add.dataset.addCart).name} в корзине — ${shoppingCart[add.dataset.addCart]} шт.` : 'Добавить товар не удалось.';
-    if (event.target.closest('[data-clear-favorites]') && save({ ...space, favorites: [] })) { document.getElementById('favorites-title').focus(); notice('Избранное очищено.'); }
-    if (event.target.closest('[data-clear-comparison]') && save({ ...space, comparison: [] })) { document.getElementById('compare-title').focus(); notice('Сравнение очищено.'); }
-    if (event.target.closest('[data-clear-history]') && save({ ...space, recent: [] })) notice('История просмотров очищена.');
     const removeReview = event.target.closest('[data-remove-review]');
     if (removeReview && save({ ...space, reviews: space.reviews.filter(review => review.productId !== removeReview.dataset.removeReview) })) { notice('Отзыв удалён.'); (document.getElementById('my-reviews')?.querySelector('h2') || document.getElementById('your-review-title'))?.focus(); }
   });
-  document.getElementById('compare-differences')?.addEventListener('change', renderCompare);
   window.addEventListener('storage', event => { if (event.key === key || event.key === null) { space = readSpace(); render(); } });
   // Имя корзины сохраняет актуальный счётчик для скринридера.
   const count = document.getElementById('cart-count');
@@ -316,4 +208,13 @@
     finder.addEventListener('submit', event => { event.preventDefault(); submitted = true; recommend(); document.getElementById('finder-title').focus(); });
     finder.addEventListener('input', () => { if (submitted) recommend(); });
   }
+
+  return {
+    getSnapshot: () => space,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    update: changes => save({ ...space, ...changes }),
+  };
 })();

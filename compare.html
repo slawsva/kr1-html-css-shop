@@ -28,7 +28,7 @@
   </div></header>
 
   <main id="main" tabindex="-1">
-<section class="page-intro"><p class="page-intro__eyebrow">Рядом проще выбрать</p><h1 class="page-intro__title">Сравнение товаров</h1><p class="page-intro__text">Добавьте до четырёх устройств и посмотрите, чем они отличаются.</p></section><section class="section" aria-labelledby="compare-title"><div class="section__header"><h2 id="compare-title" class="section__title" tabindex="-1">Ваш набор</h2><button type="button" class="text-button" data-clear-comparison>Очистить сравнение</button></div><div id="compare-picker" class="compare-picker"></div><div class="compare-controls"><label class="check-label"><input id="compare-differences" type="checkbox"> Только различия</label><p id="compare-help" role="status"></p></div><div id="compare-table"></div></section>
+<section class="page-intro"><p class="page-intro__eyebrow">Рядом проще выбрать</p><h1 class="page-intro__title">Сравнение товаров</h1><p class="page-intro__text">Добавьте до четырёх устройств и посмотрите, чем они отличаются.</p></section><section class="section" aria-labelledby="compare-title" data-react-shop="compare"></section>
   <section class="studio section" id="studio" aria-labelledby="studio-heading"><h2 id="studio-heading">Мастерская Контура</h2><div id="studio-root" data-initial="2"></div></section>
   </main>
 
@@ -105,7 +105,8 @@
   <p id="shop-notice" class="shop-notice" role="status"></p>
   <script src="js/main.js" defer></script>
   <script src="js/shop.js?v=space-1" defer></script>
-  <script src="js/features.js?v=space-2" defer></script>
-<script defer src="js/studio.js?v=1"></script>
+  <script src="js/features.js?v=space-3" defer></script>
+<div data-react-shop="quick"></div>
+<script defer src="js/studio.js?v=2"></script>
 </body>
 </html>

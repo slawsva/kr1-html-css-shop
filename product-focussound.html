@@ -83,7 +83,7 @@
       <p class="aside-info__text">Сравните характеристики с вашими задачами. В заявке можно задать вопросы о выбранном товаре.</p>
     </aside>
 <section class="section" id="your-review" aria-labelledby="your-review-title"><h2 class="section__title" id="your-review-title" tabindex="-1">Ваш отзыв</h2><div id="product-review"></div></section>
-<section class="section" id="recent-section" aria-labelledby="recent-title" hidden><div class="section__header"><h2 class="section__title" id="recent-title">Вы недавно смотрели</h2><button class="text-button" type="button" data-clear-history>Очистить историю</button></div><div id="recent-products" class="products-grid products-grid--recent"></div></section>
+<section class="section" id="recent-section" aria-labelledby="recent-title" hidden data-react-shop="recent"></section>
   <section class="studio section" id="studio" aria-labelledby="studio-heading"><h2 id="studio-heading">Мастерская Контура</h2><div id="studio-root" data-initial="2"></div></section>
   </main>
 
@@ -160,7 +160,8 @@
   <p id="shop-notice" class="shop-notice" role="status"></p>
   <script src="js/main.js" defer></script>
   <script src="js/shop.js?v=space-1" defer></script>
-  <script src="js/features.js?v=space-2" defer></script>
-<script defer src="js/studio.js?v=1"></script>
+  <script src="js/features.js?v=space-3" defer></script>
+<div data-react-shop="quick"></div>
+<script defer src="js/studio.js?v=2"></script>
 </body>
 </html>

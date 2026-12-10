@@ -28,7 +28,7 @@
   </div></header>
 
   <main id="main" tabindex="-1">
-<section class="page-intro"><p class="page-intro__eyebrow">Ваша коллекция</p><h1 class="page-intro__title">Избранное</h1><p class="page-intro__text">Сохраните то, что понравилось. Вернуться к выбору можно в любой момент.</p></section><section class="section" aria-labelledby="favorites-title"><div class="section__header"><h2 id="favorites-title" class="section__title" tabindex="-1">Сохранённые товары</h2><button class="text-button" type="button" data-clear-favorites>Очистить избранное</button></div><div id="favorites-products" class="products-grid"></div><div id="favorites-empty" class="empty-state" hidden><span class="empty-state__symbol" aria-hidden="true">♡</span><h2>Пока ничего не сохранено</h2><p>Нажмите на сердечко в карточке товара — он появится здесь.</p><a class="button" href="catalog.html">Выбрать в каталоге</a></div></section>
+<section class="page-intro"><p class="page-intro__eyebrow">Ваша коллекция</p><h1 class="page-intro__title">Избранное</h1><p class="page-intro__text">Сохраните то, что понравилось. Вернуться к выбору можно в любой момент.</p></section><section class="section" aria-labelledby="favorites-title" data-react-shop="favorites"></section>
   <section class="studio section" id="studio" aria-labelledby="studio-heading"><h2 id="studio-heading">Мастерская Контура</h2><div id="studio-root" data-initial="1"></div></section>
   </main>
 
@@ -105,7 +105,8 @@
   <p id="shop-notice" class="shop-notice" role="status"></p>
   <script src="js/main.js" defer></script>
   <script src="js/shop.js?v=space-1" defer></script>
-  <script src="js/features.js?v=space-2" defer></script>
-<script defer src="js/studio.js?v=1"></script>
+  <script src="js/features.js?v=space-3" defer></script>
+<div data-react-shop="quick"></div>
+<script defer src="js/studio.js?v=2"></script>
 </body>
 </html>
