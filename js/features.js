@@ -2,6 +2,10 @@
   'use strict';
   const key = 'forma-space-v1';
   const byId = id => shopProducts.find(product => product.id === id);
+  document.querySelectorAll('img[alt]:not([alt=""])[src^="images/store-"]').forEach(image => {
+    const product = shopProducts.find(item => item.image === image.getAttribute('src'));
+    if (product) image.alt = productImageAlt(product);
+  });
   const text = (value, limit) => typeof value === 'string' ? value.trim().slice(0, limit) : '';
   const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => byId(id)))].slice(0, 4) : [];
   function readSpace() {
@@ -41,7 +45,7 @@
   function card(product, recommendation = false) {
     const article = element('article', 'product-card'); article.dataset.productId = product.id;
     const imageLink = link('', product.page, 'product-card__image-link');
-    const image = element('img', 'product-card__image'); image.src = product.image; image.alt = product.name; image.width = 900; image.height = 675; image.loading = 'lazy'; imageLink.append(image);
+    const image = element('img', 'product-card__image'); image.src = product.image; image.alt = productImageAlt(product); image.width = 900; image.height = 675; image.loading = 'lazy'; imageLink.append(image);
     const title = element('h3', 'product-card__title'); title.append(link(product.name, product.page, 'product-title-link'));
     article.append(imageLink, element('p', 'product-card__category', product.category), title, element('p', 'product-card__description', recommendation ? product.reason : product.description), element('p', 'product-card__price', formatPrice(product.price)));
     const actions = element('div', 'product-card__actions');
@@ -175,11 +179,11 @@
     const product = byId(id); if (!product) return;
     quickTrigger = trigger;
     rememberView(id);
-    const image = element('img', 'quick-image'); image.src = product.image; image.alt = product.name; image.width = 900; image.height = 675;
+    const image = element('img', 'quick-image'); image.src = product.image; image.alt = productImageAlt(product); image.width = 900; image.height = 675;
     const content = element('div', 'quick-copy');
     const title = element('h2', '', product.name); title.id = 'quick-title';
     const specs = element('dl', 'quick-specs');
-    Object.entries(product.specs).filter(([, value]) => value !== 'Не применимо' && !value.startsWith('Не указан')).slice(0, 3).forEach(([label, value]) => { specs.append(element('dt', '', label), element('dd', '', value)); });
+    Object.entries(product.specs).filter(([, value]) => value !== 'Не применимо' && !value.startsWith('Не указан')).slice(0, 4).forEach(([label, value]) => { specs.append(element('dt', '', label), element('dd', '', value)); });
     const buttons = element('div', 'form-actions'); buttons.append(action('Добавить в корзину', 'data-add-cart', id, 'button'), link('Все характеристики', product.page, 'button button--secondary'));
     const tools = element('div', 'product-tools'); tools.append(action('В избранное', 'data-favorite', id), action('Сравнить', 'data-compare', id));
     const status = element('p', 'inline-status'); status.id = 'quick-status'; status.setAttribute('role', 'status');

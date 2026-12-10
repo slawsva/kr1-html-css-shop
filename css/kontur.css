@@ -115,3 +115,57 @@ body.home-page { min-height: 300vh; }
   .back-to-top { transition: transform .18s ease; }
   .back-to-top:hover { transform: translateY(-3px); }
 }
+
+.product-card__media {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .products-grid--catalog .product-card {
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+  }
+  .products-grid--catalog .product-card:hover { transform: translateY(-4px); }
+  .product-card__media img { transition: transform .4s ease; }
+  .product-card:hover .product-card__media img { transform: scale(1.06); }
+}
+
+@media (max-width: 620px) {
+  .products-grid--catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+  .products-grid--catalog .product-card {
+    padding: 7px 7px 10px;
+    border-radius: 15px;
+  }
+  .products-grid--catalog .product-card > * { margin-inline: 0; }
+  .products-grid--catalog .product-card__badge {
+    top: 11px;
+    left: 11px;
+    max-width: calc(100% - 22px);
+    font-size: .65rem;
+    padding: 3px 6px;
+  }
+  .products-grid--catalog .product-card__category { font-size: .7rem; }
+  .products-grid--catalog .product-card__title { font-size: clamp(1rem, 4.4vw, 1.25rem); }
+  .products-grid--catalog .product-card__description {
+    font-size: .82rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .products-grid--catalog .product-card__price { font-size: 1.18rem; }
+  .products-grid--catalog .product-card__actions { flex-direction: column; gap: 6px; }
+  .products-grid--catalog .product-card__button,
+  .products-grid--catalog .quick-view-button {
+    min-height: 44px;
+    padding: 6px 3px;
+    font-size: .82rem;
+    white-space: normal;
+  }
+  .products-grid--catalog .quick-view-button,
+  .products-grid--catalog .product-tools { margin-top: 6px; }
+  .products-grid--catalog .tool-button { flex: 1; min-height: 44px; }
+  .products-grid--catalog .tool-button svg { width: 19px; height: 19px; }
+  .products-grid--catalog .tool-button span { display: none; }
+}
